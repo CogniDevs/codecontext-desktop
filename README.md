@@ -2,9 +2,9 @@
 
 # CodeContext Desktop
 
-Portable desktop application for **CodeContext** across Windows, macOS, and Linux. Provides native access to local filesystems, local Git CLI, and automated LLM-ready codebase packaging without browser sandbox limitations.
+Portable desktop application for **CodeContext** on Windows, macOS, and Linux that packages local repositories and Git diffs into LLM-ready prompts with direct filesystem access.
 
-Packaged as a single standalone executable — external runtimes (Node.js, Python) are not required. The web UI is embedded directly into the binary.
+Packaged as a single standalone executable with an embedded web UI; external runtimes (Node.js, Python) are not required.
 
 **[Download Releases](../../releases)**
 
@@ -12,10 +12,10 @@ Packaged as a single standalone executable — external runtimes (Node.js, Pytho
 
 ## Desktop Features
 
-- **Direct Filesystem Access**: Fast directory scanning without browser permission modals or upload ceilings.
+- **Direct Filesystem Access**: Direct directory scanning without browser permission modals or upload ceilings.
 - **Git Diff Mode (Delta Context)**: Generates minimal unified patches (`git diff -U<n>`) instead of full codebase dumps, reducing token consumption by up to 95-98%.
 - **Git Status Synchronization**: Automatically detects and highlights modified, untracked, and staged files.
-- **Native System Dialogs**: Seamless directory selection and export path pickers powered by `rfd`.
+- **Native System Dialogs**: OS-native directory and export path pickers powered by `rfd`.
 - **File Watcher**: Observes disk modifications and triggers incremental context preview updates.
 - **Full Offline Autonomy**: Web UI and Rust core engine packaged together for air-gapped environments.
 
