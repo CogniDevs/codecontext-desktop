@@ -33,14 +33,6 @@ Packaged as a single standalone executable with an embedded web UI; external run
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  UI["Embedded Angular UI (dist_ui/ via rust-embed)"] --> Wry["tao + wry Native WebView"]
-  Wry --> Axum["axum + tokio Local API (127.0.0.1)"]
-  Axum --> Core["codecontext-core (Tree-sitter AST, tiktoken, sanitizer)"]
-  Axum --> FS["Direct Filesystem & Git CLI (git diff / status)"]
-```
-
 - **Windowing**: `tao` (cross-platform window creation).
 - **GUI Engine**: `wry` (native webview: WebView2 on Windows, WebKitGTK on Linux, WKWebView on macOS).
 - **Local Daemon**: `axum` + `tokio` (local HTTP API bound to loopback `127.0.0.1`).

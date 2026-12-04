@@ -33,14 +33,6 @@
 
 ## Архитектура
 
-```mermaid
-flowchart LR
-  UI["Встроенный Angular UI (dist_ui/ через rust-embed)"] --> Wry["tao + wry Native WebView"]
-  Wry --> Axum["axum + tokio локальный API (127.0.0.1)"]
-  Axum --> Core["codecontext-core (Tree-sitter AST, tiktoken, маскирование)"]
-  Axum --> FS["Прямой доступ к ФС и Git CLI (git diff / status)"]
-```
-
 - **Оконная система:** `tao` (кроссплатформенное создание окон).
 - **GUI-рендерер:** `wry` (нативный системный движок: WebView2 на Windows, WebKitGTK на Linux, WKWebView на macOS).
 - **Локальный бэкенд:** `axum` + `tokio` (локальный HTTP API на случайном порту `127.0.0.1`).
