@@ -1,12 +1,22 @@
 [English](README.md) | **Русский**
 
-# CodeContext Desktop
-
-Портативное настольное приложение **CodeContext** для Windows, macOS и Linux, которое собирает локальные репозитории и Git-диффы в контекст для LLM с прямым доступом к файловой системе и локальному Git CLI.
+<div align="center">
+  <h1 style="border-bottom: none">CodeContext Desktop</h1>
+  <p>Портативное настольное приложение <strong>CodeContext</strong> для Windows, macOS и Linux: собирает локальные репозитории и Git-диффы в контекст для LLM с прямым доступом к ФС и Git CLI.</p>
+  <p>
+    <a href="https://github.com/CogniDevs/codecontext-desktop/releases"><img src="https://img.shields.io/badge/Скачать-Releases-0078D4?style=for-the-badge&logo=github" alt="Download Releases" /></a>
+    <img src="https://img.shields.io/badge/Rust-tao_%2B_wry_%2B_axum-DEA584?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
+    <img src="https://img.shields.io/badge/UI-Angular_(rust--embed)-DD0031?style=for-the-badge&logo=angular&logoColor=white" alt="Angular" />
+  </p>
+  <p>
+    <a href="#возможности-desktop-версии">Возможности</a> •
+    <a href="#архитектура">Архитектура</a> •
+    <a href="#системные-требования">Требования</a> •
+    <a href="#сборка">Сборка</a>
+  </p>
+</div>
 
 Поставляется в виде единого исполняемого файла со встроенным веб-интерфейсом; внешние рантаймы (Node.js, Python) не требуются.
-
-**[Скачать готовый бинарник (Releases)](../../releases)**
 
 ---
 
@@ -22,6 +32,14 @@
 ---
 
 ## Архитектура
+
+```mermaid
+flowchart LR
+  UI["Встроенный Angular UI (dist_ui/ через rust-embed)"] --> Wry["tao + wry Native WebView"]
+  Wry --> Axum["axum + tokio локальный API (127.0.0.1)"]
+  Axum --> Core["codecontext-core (Tree-sitter AST, tiktoken, маскирование)"]
+  Axum --> FS["Прямой доступ к ФС и Git CLI (git diff / status)"]
+```
 
 - **Оконная система:** `tao` (кроссплатформенное создание окон).
 - **GUI-рендерер:** `wry` (нативный системный движок: WebView2 на Windows, WebKitGTK на Linux, WKWebView на macOS).

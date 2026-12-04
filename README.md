@@ -1,12 +1,22 @@
 **English** | [Русский](README.ru.md)
 
-# CodeContext Desktop
-
-Portable desktop application for **CodeContext** on Windows, macOS, and Linux that packages local repositories and Git diffs into LLM-ready prompts with direct filesystem access.
+<div align="center">
+  <h1 style="border-bottom: none">CodeContext Desktop</h1>
+  <p>Portable desktop application for <strong>CodeContext</strong> on Windows, macOS, and Linux that packages local repositories and Git diffs into LLM-ready prompts with direct filesystem access.</p>
+  <p>
+    <a href="https://github.com/CogniDevs/codecontext-desktop/releases"><img src="https://img.shields.io/badge/Download-Releases-0078D4?style=for-the-badge&logo=github" alt="Download Releases" /></a>
+    <img src="https://img.shields.io/badge/Rust-tao_%2B_wry_%2B_axum-DEA584?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
+    <img src="https://img.shields.io/badge/UI-Angular_(rust--embed)-DD0031?style=for-the-badge&logo=angular&logoColor=white" alt="Angular" />
+  </p>
+  <p>
+    <a href="#desktop-features">Features</a> •
+    <a href="#architecture">Architecture</a> •
+    <a href="#requirements">Requirements</a> •
+    <a href="#build">Build</a>
+  </p>
+</div>
 
 Packaged as a single standalone executable with an embedded web UI; external runtimes (Node.js, Python) are not required.
-
-**[Download Releases](../../releases)**
 
 ---
 
@@ -22,6 +32,14 @@ Packaged as a single standalone executable with an embedded web UI; external run
 ---
 
 ## Architecture
+
+```mermaid
+flowchart LR
+  UI["Embedded Angular UI (dist_ui/ via rust-embed)"] --> Wry["tao + wry Native WebView"]
+  Wry --> Axum["axum + tokio Local API (127.0.0.1)"]
+  Axum --> Core["codecontext-core (Tree-sitter AST, tiktoken, sanitizer)"]
+  Axum --> FS["Direct Filesystem & Git CLI (git diff / status)"]
+```
 
 - **Windowing**: `tao` (cross-platform window creation).
 - **GUI Engine**: `wry` (native webview: WebView2 on Windows, WebKitGTK on Linux, WKWebView on macOS).
