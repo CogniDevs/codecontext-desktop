@@ -21,3 +21,7 @@ Cross-platform standalone desktop application for CodeContext built in Rust (`ed
 - **Loopback security**: Keep the embedded `axum` server bound strictly to `127.0.0.1` on an ephemeral port.
 - **Asset sync**: Treat `dist_ui/` as a build artifact synced from `codecontext-web` production builds; avoid manual edits inside `dist_ui/`.
 - **Commit discipline**: English Conventional Commits (`feat(scope): ...`, `fix(scope): ...`, `docs(scope): ...`). Zero emojis in commits, code, and docs.
+
+## Tooling & MCP
+- **CLI-first**: Verify changes with `cargo check` and `cargo test`.
+- **Proactive MCP offer**: For `tao`, `wry`, `axum`, or `rust-embed` APIs, use `Context7` if connected or proactively offer connecting it. For live webview/UI issues on the loopback server, proactively offer Playwright / Chrome DevTools MCP (or a built-in browser agent) instead of blind guessing.
